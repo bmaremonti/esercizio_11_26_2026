@@ -77,7 +77,7 @@ def login_utente(identificativo: str, login_password: str) -> Utente:
     ricerca = QueryUtenti()
     utenti_esistenti = ricerca.get_all()
 
-    for utente in utenti_esistenti:
+    for utente in utenti_esistenti: # TODO aggiungere metodo alle query, evitare il for!!!!!
 
         username_db = str(utente[1]).strip().lower()
         email_db = str(utente[2]).strip().lower()

@@ -38,6 +38,26 @@ class QueryArticoli:
                 "Articolo già presente o vincolo violato nel database."
             ) from exc
 
+        finally:
+            self._chiudi_connessione()
+
+    def get_disponibili(self) -> list:
+
+        """Recupera tutti gli articoli con quantita_disponibile maggiore di 0."""
+
+        cursor = self.conn.cursor()
+        cursor.execute(
+            """
+            SELECT id, nome, quantita_disponibile, prezzo_unitario FROM articoli
+            WHERE quantita_disponibile > 0
+            """
+        )
+        articoli_disponibili = cursor.fetchall()
+        self._chiudi_connessione()
+        
+        # TODO - convertire in modello quando si sistema il layer/UI
+        return articoli_disponibili
+
     def get_by_id(self, articolo_id: int):
         """Recupera un singolo articolo tramite id."""
         cursor = self.conn.cursor()
@@ -53,6 +73,7 @@ class QueryArticoli:
         if riga is None:
             raise NonTrovatoError(f"Nessun articolo trovato con id={articolo_id}.")
 
+        self._chiudi_connessione()
         # TODO - convertire in modello quando si sistema il layer/UI
         return riga
 
@@ -64,6 +85,8 @@ class QueryArticoli:
             SELECT * FROM articoli
             """
         )
+
+        self._chiudi_connessione()
         return cursor.fetchall()
 
     def update(self, articolo: Articolo) -> None:
@@ -96,6 +119,8 @@ class QueryArticoli:
             raise ConflittoDatiError(
                 "Articolo già presente o vincolo violato nel database."
             ) from exc
+        finally:
+            self._chiudi_connessione()
 
     def delete(self, articolo_id: int) -> None:
         """Elimina un articolo tramite id."""
@@ -111,3 +136,4 @@ class QueryArticoli:
         if cursor.rowcount == 0:
             raise NonTrovatoError(f"Nessun articolo trovato con id={articolo_id}.")
         self.conn.commit()
+        self._chiudi_connessione()

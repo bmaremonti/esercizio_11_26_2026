@@ -60,7 +60,7 @@ STEP 5 - REPOSITORY: CRUD E RICERCHE (cartella: repositories/) COMPLETATO
 
 STEP 6 - SERVIZI: LOGICA APPLICATIVA E PERMESSI (cartella: services/)
 --------------------------------------------------------------------------------
-- Creare auth_service.py:
+- Creare auth_service.py: COMPLETATO
   * Registrazione (assegna ruolo 'user', normalizza email, hasha password)
   * Login (verifica credenziali con check_password_hash)
   * Controllo autorizzazioni per operazioni riservate ad 'admin'
