@@ -1,8 +1,3 @@
-# - [ ] **Controllo permessi (`verifica_admin`)**
-#   - [ ] Controllare su `RUOLI_VALIDI` che il ruolo dell'utente sia `"admin"`
-#   - [ ] Sollevare `PermessoNegatoError` in caso contrario
-
-# ---
 from utils.validators import valida_testo_obbligatorio, normalizza_email  
 from utils.security import generate_password_hash, check_password_hash
 from utils.errors import ErroreValidazione, PermessoNegatoError
