@@ -58,7 +58,7 @@ class QueryUtenti:
 
         return utente_selezionato
 
-    def get_all(self) -> list: # TO DO - ricordarsi di fare check sul return
+    def get_all(self) -> list: # TODO - ricordarsi di fare check sul return
         """Recupera tutti gli utenti dal database."""
         
         cursor = self.conn.cursor()
@@ -124,7 +124,7 @@ class QueryUtenti:
                 )
 
             if cursor.rowcount == 0: # 0 righe toccate = nessun record trovato con quell'id
-                raise NonTrovatoError(f"Nessun utente trovato con id={utente.id}.")
+                raise NonTrovatoError(f"Nessun utente trovato con id={utente_id}.")
             
             self.conn.commit()
             self._chiudi_connessione()
