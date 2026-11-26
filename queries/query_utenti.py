@@ -58,7 +58,7 @@ class QueryUtenti:
 
         return utente_selezionato
 
-    def get_all(self) -> list: # TODO - ricordarsi di fare check sul return
+    def get_all(self) -> list[tuple]: # TODO - ricordarsi di fare check sul return
         """Recupera tutti gli utenti dal database."""
         
         cursor = self.conn.cursor()
