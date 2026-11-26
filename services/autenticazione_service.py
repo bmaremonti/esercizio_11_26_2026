@@ -5,9 +5,11 @@
 # ---
 from utils.validators import valida_testo_obbligatorio, normalizza_email  
 from utils.security import generate_password_hash, check_password_hash
+from utils.errors import ErroreValidazione, PermessoNegatoError
 from queries.query_utenti import QueryUtenti
 from models.utente import Utente
-from utils.errors import ErroreValidazione
+from db.dati import RUOLI_VALIDI
+
 
 def registra_utente(new_username: str, new_email: str, new_password: str) -> Utente:
 
@@ -46,9 +48,26 @@ def registra_utente(new_username: str, new_email: str, new_password: str) -> Ute
 
     return nuovo_utente
 
-def login_utente(identificativo: str, login_password: str) -> bool:
+def login_utente(identificativo: str, login_password: str) -> Utente:
+    """
+    Autentica un utente tramite username o email e password.
 
-    login_effettuato = False
+    Verifica che i campi obbligatori siano valorizzati, cerca una corrispondenza
+    case-insensitive su username o email tra gli utenti recuperati dal database
+    e controlla l'hash della password. In caso di esito negativo solleva sempre
+    lo stesso errore generico per evitare l'enumerazione degli utenti.
+
+    Args:
+        identificativo: Username o indirizzo email dell'utente.
+        login_password: Password in chiaro inserita in fase di login.
+
+    Returns:
+        L'istanza di Utente autenticata.
+
+    Raises:
+        ErroreValidazione: Se i campi sono vuoti, l'identificativo non esiste
+            o la password non corrisponde all'hash salvato.
+    """
 
     try: # proviamo a validare i dati prima di confrontarli con quelli del DB
 
@@ -74,8 +93,6 @@ def login_utente(identificativo: str, login_password: str) -> bool:
 
             if check_password_hash(password_hash_esistente, password_valida):
 
-                login_effettuato = True
-
                 return Utente(
                                 id = utente[0],
                                 username = utente[1],
@@ -87,5 +104,23 @@ def login_utente(identificativo: str, login_password: str) -> bool:
 
     raise ErroreValidazione("Credenziali non valide.")
 
+def verifica_admin(utente: Utente) -> None:
+    """Verifica che l'utente abbia il ruolo di amministratore.
 
-login_utente("ciao", "ecco")
+    Controlla il ruolo associato a `utente.ruolo_id` tramite `RUOLI_VALIDI`
+    e solleva `PermessoNegatoError` se l'utente non è presente o non è `"admin"`.
+
+    Args:
+        utente: Istanza di Utente da verificare.
+
+    Raises:
+        PermessoNegatoError: Se l'utente non ha il ruolo `"admin"` o il ruolo non è valido.
+    """
+
+    if utente is None:
+        raise PermessoNegatoError("Permessi insufficienti: accesso riservato agli amministratori.")
+
+    ruolo_nome = RUOLI_VALIDI.get(utente.ruolo_id) # usiamo un sistema sicuro che non da errore .get()
+
+    if ruolo_nome != "admin":
+        raise PermessoNegatoError("Permessi insufficienti: accesso riservato agli amministratori.")
