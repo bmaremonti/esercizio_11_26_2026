@@ -47,7 +47,7 @@ STEP 4 - SICUREZZA E VALIDAZIONI (cartella: utils/) COMPLETATO
   * Validazione valori numerici (quantita, prezzo) con sollevamento di ValueError
   * Nessun print() o input()
 
-STEP 5 - REPOSITORY: CRUD E RICERCHE (cartella: repositories/)
+STEP 5 - REPOSITORY: CRUD E RICERCHE (cartella: repositories/) COMPLETATO
 --------------------------------------------------------------------------------
 - Creare un repository per ogni tabella:
   * ruolo_repository.py
