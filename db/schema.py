@@ -11,7 +11,7 @@ with sqlite3.connect(DB_PATH) as conn:
         );
 
         CREATE TABLE IF NOT EXISTS utenti (
-            id INTEGER PRIMARY KEY,
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
             username TEXT NOT NULL UNIQUE,
             email TEXT NOT NULL UNIQUE,
             password_hash TEXT NOT NULL,
@@ -20,18 +20,18 @@ with sqlite3.connect(DB_PATH) as conn:
         );
 
         CREATE TABLE IF NOT EXISTS articoli (
-            id INTEGER PRIMARY KEY,
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
             nome TEXT NOT NULL,
             quantita_disponibile INTEGER NOT NULL DEFAULT 0,
             prezzo_unitario REAL NOT NULL
         );
 
         CREATE TABLE IF NOT EXISTS ordini (
-            id INTEGER PRIMARY KEY,
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
             utente_id INTEGER NOT NULL,
             articolo_id INTEGER NOT NULL,
             quantita INTEGER NOT NULL,
-            stato TEXT NOT NULL DEFAULT 'NUOVO' CHECK (stato IN ('NUOVO', 'CONFERMATO', 'ANNULLATO')),
+            stato TEXT NOT NULL DEFAULT 'NUOVO',
             FOREIGN KEY (utente_id) REFERENCES utenti(id),
             FOREIGN KEY (articolo_id) REFERENCES articoli(id)
         );
