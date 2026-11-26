@@ -38,7 +38,7 @@ STEP 3 - MODELLI DI DOMINIO (cartella: models/) COMPLETATO
   * Ordine
 - Mantenere solo dati, struttura e rappresentazione (niente SQL, niente UI)
 
-STEP 4 - SICUREZZA E VALIDAZIONI (cartella: utils/)
+STEP 4 - SICUREZZA E VALIDAZIONI (cartella: utils/) COMPLETATO
 --------------------------------------------------------------------------------
 - Creare utils/security.py:
   * Funzioni basate su Werkzeug: generate_password_hash() e check_password_hash()

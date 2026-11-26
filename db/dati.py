@@ -6,4 +6,4 @@ DB_PATH = BASE_DIR / "data" / "magazzino.db"
 
 STATO_ORDINE = Literal["NUOVO", "CONFERMATO", "ANNULLATO"]
 
-# RUOLI = ("admin", "user")
+RUOLI_VALIDI = {1: "admin", 2: "user"}
