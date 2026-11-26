@@ -11,7 +11,7 @@ STEP 1 - SETUP REPOSITORY E AMBIENTE (COMPLETATO)
 - Pacchetto Werkzeug installato e registrato con: pip freeze > requirements.txt
 - File .gitignore configurato con: *.db, __pycache__/, .venv/
 
-STEP 2 - DATABASE E SCHEMA (cartella: db/)
+STEP 2 - DATABASE E SCHEMA (cartella: db/) COMPLETATO
 --------------------------------------------------------------------------------
 - Creare db/schema.py con tabelle collegate e vincoli:
   * ruoli: id, nome (UNIQUE, CHECK in ('admin', 'user'))
@@ -29,7 +29,7 @@ STEP 2 - DATABASE E SCHEMA (cartella: db/)
   * Inizializzare lo schema leggendo db/schema.sql
   * Nessun print() o input() dentro questo livello
 
-STEP 3 - MODELLI DI DOMINIO (cartella: models/)
+STEP 3 - MODELLI DI DOMINIO (cartella: models/) COMPLETATO
 --------------------------------------------------------------------------------
 - Creare le classi di dominio con Type Hinting e Docstring:
   * Ruolo

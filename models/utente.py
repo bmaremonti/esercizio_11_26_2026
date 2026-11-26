@@ -2,7 +2,7 @@ class Utente:
 
     """Rappresenta un utente nel sistema."""
 
-    def __str__(self, 
+    def __init__(self, 
                 username: str,
                 email: str,
                 password_hash: str,
@@ -21,10 +21,3 @@ class Utente:
     def __str__(self):
     
         return f"[USER]: {self.username} | [EMAIL]: {self.email}"
-
-# id INTEGER PRIMARY KEY,
-# username TEXT NOT NULL UNIQUE,
-# email TEXT NOT NULL UNIQUE,
-# password_hash TEXT NOT NULL,
-# ruolo_id INTEGER NOT NULL,
-# FOREIGN KEY (ruolo_id) REFERENCES ruoli(id)
